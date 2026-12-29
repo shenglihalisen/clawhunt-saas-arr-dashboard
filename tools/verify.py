@@ -547,6 +547,15 @@ def main():
         zt = b.ev("document.getElementById('kpi-ending').textContent + '|' + document.getElementById('kpi-nrr').textContent + '|' + document.getElementById('kpi-attain').textContent")
         check("edge: extreme filter renders no NaN/undefined", ("NaN" not in zt) and ("undefined" not in zt) and ("null" not in zt), zt)
 
+
+        # ---- round-3 additions: markup hygiene, tab order, numeric stability ----
+        html_txt = open(os.path.join(ROOT, "solution", "index.html"), encoding="utf-8").read()
+        check("markup: <html lang> and viewport meta present", ("lang=\"zh-CN\"" in html_txt) and ("name=\"viewport\"" in html_txt))
+        check("markup: no inline onclick handlers", "onclick=" not in html_txt)
+        check("a11y: every control stays in the tab order", b.ev("Array.prototype.every.call(document.querySelectorAll('button, a[href], input, select'), function (el) { return el.tabIndex >= 0; })"))
+
+        check("stability: all 100 filter combos return finite numbers", b.ev("(function(){var qs=['Q1','Q2','Q3','Q4','ALL'],rs=['全部','华北','华东','华南','西部'],ps=['全部','Starter','Pro','Scale'];var n=0;for(var a=0;a<qs.length;a++)for(var b2=0;b2<rs.length;b2++)for(var c=0;c<ps.length;c++){var m=window.__app.metrics({quarter:qs[a],region:rs[b2],plan:ps[c]});if(!isFinite(m.ending)||!isFinite(m.begin)||!isFinite(m.active))return false;n++;}return n;})()") == 100)
+
     finally:
         b.close()
         srv.shutdown()

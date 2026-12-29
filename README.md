@@ -31,7 +31,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 86/86 |
+| `python tools/verify.py` | 90/90 |
 | 6 个筛选状态 KPI 与 Python 独立复算 | 差 ≤ 1e-6 |
 | 趋势 / 区域 / 套餐 / Top 8 与复算 | 逐项一致 |
 | 默认状态（ALL） | 期初 $86,451 → 期末 $120,300；NRR 47.4%；活跃 45；完成率 92.5% |
@@ -55,4 +55,4 @@ MIT。合成数据，无真实企业数据。详见 `PROVENANCE.md`。
 
 ---
 
-**English.** A zero-dependency cockpit for a fictional SaaS subscription business: 60 accounts, 18 months of signed MRR movements, filters by quarter / region / plan, six KPI cards (ending MRR, beginning MRR, net new, NRR with gross churn, active accounts, target attainment), four hand-written inline SVG charts (monthly trend, MRR waterfall, region bars, plan bars), a Top-8 table and CSV export. `tools/verify.py` recomputes every number independently from the CSV files and checks the live page in headless Chromium (86/86). All data is synthetic (seed 20261229). MIT.
+**English.** A zero-dependency cockpit for a fictional SaaS subscription business: 60 accounts, 18 months of signed MRR movements, filters by quarter / region / plan, six KPI cards (ending MRR, beginning MRR, net new, NRR with gross churn, active accounts, target attainment), four hand-written inline SVG charts (monthly trend, MRR waterfall, region bars, plan bars), a Top-8 table and CSV export. `tools/verify.py` recomputes every number independently from the CSV files and checks the live page in headless Chromium (90/90). All data is synthetic (seed 20261229). MIT.

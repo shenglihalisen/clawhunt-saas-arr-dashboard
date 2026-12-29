@@ -1,7 +1,7 @@
 {
  "task": "saas-arr-dashboard",
- "checks_total": 86,
- "passed": 86,
+ "checks_total": 90,
+ "passed": 90,
  "all_passed": true,
  "checks": [
   {
@@ -433,6 +433,26 @@
    "name": "edge: extreme filter renders no NaN/undefined",
    "ok": true,
    "detail": "$12,665|100.0%|12.2%"
+  },
+  {
+   "name": "markup: <html lang> and viewport meta present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: no inline onclick handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: every control stays in the tab order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stability: all 100 filter combos return finite numbers",
+   "ok": true,
+   "detail": ""
   }
  ],
  "reference_similarity": 1.0,
