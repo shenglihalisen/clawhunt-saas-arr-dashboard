@@ -1,0 +1,417 @@
+{
+ "task": "saas-arr-dashboard",
+ "checks_total": 80,
+ "passed": 80,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "file exists: README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: LICENSE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: PROVENANCE.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: rubric.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: task/brief.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/spec.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/reference.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/accounts.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/mrr_movements.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/mrr_monthly.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/targets_2025.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/data_dictionary.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/index.html",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/styles.css",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/data.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/app.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/gen_data.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/build_data_js.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/capture_reference.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/verify.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "solution has no http(s) references",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no package.json / node_modules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rubric defines V1-V5 / F1-F6 / Q1-Q6 / negative checks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "brief covers R1-R10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "README is bilingual",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dataset sanity: 60 accounts, 12 months, targets Q1-Q4+ALL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page loads with zero console errors",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "title mentions 云帆订阅",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default state is ALL/全部/全部",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "metrics parity ALL/全部/全部 (ending=120300)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "metrics parity Q1/全部/全部 (ending=96365)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "metrics parity Q2/华东/全部 (ending=8175)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "metrics parity Q3/全部/Pro (ending=30438)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "metrics parity Q4/华南/Scale (ending=24287)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "metrics parity ALL/西部/Starter (ending=1833)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "trend parity ALL (12 points)",
+   "ok": true,
+   "detail": "[{'month': '2025-01', 'mrr': 92198}, {'month': '2025-02', 'mrr': 92899}, {'month': '2025-03', 'mrr':"
+  },
+  {
+   "name": "trend parity Q1 (12 points)",
+   "ok": true,
+   "detail": "[{'month': '2025-01', 'mrr': 92198}, {'month': '2025-02', 'mrr': 92899}, {'month': '2025-03', 'mrr':"
+  },
+  {
+   "name": "regionBars parity ALL",
+   "ok": true,
+   "detail": "[{'region': '华北', 'mrr': 52513}, {'region': '华东', 'mrr': 5572}, {'region': '华南', 'mrr': 29979}, {'re"
+  },
+  {
+   "name": "regionBars parity Q1",
+   "ok": true,
+   "detail": "[{'region': '华北', 'mrr': 42728}, {'region': '华东', 'mrr': 16967}, {'region': '华南', 'mrr': 17089}, {'r"
+  },
+  {
+   "name": "planBars parity ALL",
+   "ok": true,
+   "detail": "[{'plan': 'Starter', 'mrr': 7917}, {'plan': 'Pro', 'mrr': 24920}, {'plan': 'Scale', 'mrr': 87463}]"
+  },
+  {
+   "name": "planBars parity Q1",
+   "ok": true,
+   "detail": "[{'plan': 'Starter', 'mrr': 6552}, {'plan': 'Pro', 'mrr': 20826}, {'plan': 'Scale', 'mrr': 68987}]"
+  },
+  {
+   "name": "topAccounts parity ALL/全部/全部",
+   "ok": true,
+   "detail": "(['C018', 'C020', 'C039', 'C044', 'C047', 'C002', 'C032', 'C052'], ['C018', 'C020', 'C039', 'C044', 'C047', 'C002', 'C032', 'C052'])"
+  },
+  {
+   "name": "topAccounts parity Q4/华南/Scale",
+   "ok": true,
+   "detail": "(['C039', 'C047'], ['C039', 'C047'])"
+  },
+  {
+   "name": "KPI ending text = $120,300",
+   "ok": true,
+   "detail": "$120,300"
+  },
+  {
+   "name": "KPI begin text = $86,451",
+   "ok": true,
+   "detail": "$86,451"
+  },
+  {
+   "name": "KPI active text = 45",
+   "ok": true,
+   "detail": "45"
+  },
+  {
+   "name": "KPI NRR text = 47.4%",
+   "ok": true,
+   "detail": "47.4%"
+  },
+  {
+   "name": "KPI attainment text = 92.5%",
+   "ok": true,
+   "detail": "92.5%"
+  },
+  {
+   "name": "period label = 2025 全年（1–12 月）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trend chart has 12 points + polyline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "waterfall chart has 6 bars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "region chart has 4 bars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "plan chart has 3 bars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Top 8 table renders 8 rows",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "first table row matches #1 account (北辰信息)",
+   "ok": true,
+   "detail": "1北辰信息Scale华北117$17,43314.5%"
+  },
+  {
+   "name": "Q2 button updates state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Q2 KPI ending = $101,386",
+   "ok": true,
+   "detail": "$101,386"
+  },
+  {
+   "name": "Q2 period label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Q2 button is active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "select filters update state to Q2/华东/Pro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "filtered KPI ending = $5,874",
+   "ok": true,
+   "detail": "$5,874"
+  },
+  {
+   "name": "filtered table hint mentions 华东/Pro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "filtered table row count = 3",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "reset restores ALL/全部/全部 and KPI ending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV export header + 45 account rows",
+   "ok": true,
+   "detail": "(45, 45)"
+  },
+  {
+   "name": "CSV export status message shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV top row = #1 account",
+   "ok": true,
+   "detail": "C018,北辰信息,Scale,华北,117,17433,14.49"
+  },
+  {
+   "name": "no console errors after interactions",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "URL params initialise filters Q3/华南/Scale",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "URL param KPI ending = $23,393",
+   "ok": true,
+   "detail": "$23,393"
+  },
+  {
+   "name": "?diag=1 emits parseable diagnostics",
+   "ok": true,
+   "detail": "{\"quarter\":\"Q2\",\"region\":\"华东\",\"plan\":\"Pro\",\"ending\":5874,\"begin\":0,\"nrr\":null,\"active\":3,\"scrollWidth\":1440,\"innerWidth\""
+  },
+  {
+   "name": "all loaded resources come from 127.0.0.1",
+   "ok": true,
+   "detail": "['http://127.0.0.1:8172/solution/styles.css', 'http://127.0.0.1:8172/solution/data.js', 'http://127.0.0.1:8172/solution/app.js']"
+  },
+  {
+   "name": "deterministic screenshot: two loads share SHA-256",
+   "ok": true,
+   "detail": "('2e43d606474c6c2d', '2e43d606474c6c2d')"
+  },
+  {
+   "name": "reference.png similarity >= 0.99",
+   "ok": true,
+   "detail": "1.0000 px_diff>12=0.000%"
+  },
+  {
+   "name": "768 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(768, 768)"
+  },
+  {
+   "name": "390 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(390, 390)"
+  },
+  {
+   "name": "evidence exists: shot_390.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_768.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_1440.png",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "reference_similarity": 1.0,
+ "determinism_sha256": "2e43d606474c6c2da3805abfc5ab68ceb52dbfe084a79a26abb6109e4def48ab",
+ "headline": {
+  "begin": 86451,
+  "ending": 120300,
+  "nrr": 47.3574626088767,
+  "active": 45,
+  "attain": 92.53846153846153
+ }
+}

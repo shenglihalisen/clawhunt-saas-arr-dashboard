@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云帆订阅 · 2025 收入驾驶舱（SaaS 销售分析看板）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <h1>云帆订阅 <em>2025 收入驾驶舱</em></h1>
+  </div>
+  <span class="chip">SaaS MRR / NRR · 60 账户 · 18 个月流水</span>
+</header>
+
+<section class="filters" aria-label="筛选">
+  <div class="seg" id="qBtns" role="tablist">
+    <button data-quarter="Q1">Q1</button>
+    <button data-quarter="Q2">Q2</button>
+    <button data-quarter="Q3">Q3</button>
+    <button data-quarter="Q4">Q4</button>
+    <button data-quarter="ALL" class="active">全年</button>
+  </div>
+  <label class="sel"><span>区域</span>
+    <select id="selRegion">
+      <option>全部</option><option>华北</option><option>华东</option><option>华南</option><option>西部</option>
+    </select>
+  </label>
+  <label class="sel"><span>套餐</span>
+    <select id="selPlan">
+      <option>全部</option><option>Starter</option><option>Pro</option><option>Scale</option>
+    </select>
+  </label>
+  <span class="period" id="periodLabel">2025 全年（1–12 月）</span>
+  <span class="spacer"></span>
+  <button id="btn-reset">重置筛选</button>
+  <button id="btn-csv" class="primary">导出当前视图 CSV</button>
+</section>
+
+<section class="kpis" aria-label="关键指标">
+  <div class="card">
+    <span class="k">期末 MRR</span>
+    <span class="v" id="kpi-ending">—</span>
+    <span class="s" id="kpi-arr">—</span>
+  </div>
+  <div class="card">
+    <span class="k">期初 MRR</span>
+    <span class="v" id="kpi-begin">—</span>
+    <span class="s" id="kpi-begin-note">期初留存基数</span>
+  </div>
+  <div class="card">
+    <span class="k">净新增 MRR</span>
+    <span class="v" id="kpi-net">—</span>
+    <span class="s" id="kpi-net-note">新客 + 扩张 − 收缩 − 流失</span>
+  </div>
+  <div class="card">
+    <span class="k">净收入留存 NRR</span>
+    <span class="v" id="kpi-nrr">—</span>
+    <span class="s" id="kpi-churn">—</span>
+  </div>
+  <div class="card">
+    <span class="k">期末活跃账户</span>
+    <span class="v" id="kpi-active">—</span>
+    <span class="s" id="kpi-active-note">MRR &gt; 0 的账户数</span>
+  </div>
+  <div class="card">
+    <span class="k">期末 MRR 目标完成率</span>
+    <span class="v" id="kpi-attain">—</span>
+    <span class="s" id="kpi-target">—</span>
+  </div>
+</section>
+
+<section class="charts">
+  <div class="panel wide">
+    <div class="panel-head"><h2>逐月期末 MRR</h2><span class="hint" id="trendHint">按区域 / 套餐筛选 · 全年 12 个月</span></div>
+    <div class="chart" id="chart-trend"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>MRR 变动瀑布</h2><span class="hint" id="wfHint">期初 → 新客 → 扩张 → 收缩 → 流失 → 期末</span></div>
+    <div class="chart" id="chart-waterfall"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>区域期末 MRR</h2><span class="hint" id="regionHint">当前套餐筛选 · 所选期末</span></div>
+    <div class="chart" id="chart-region"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>套餐结构</h2><span class="hint" id="planHint">当前区域筛选 · 所选期末</span></div>
+    <div class="chart" id="chart-plan"></div>
+  </div>
+</section>
+
+<section class="panel table-panel">
+  <div class="panel-head"><h2>Top 8 账户（按期末 MRR）</h2><span class="hint" id="tableHint">—</span></div>
+  <div class="table-wrap">
+    <table id="acctTable">
+      <thead>
+        <tr><th>#</th><th>账户</th><th>套餐</th><th>区域</th><th class="num">席位</th><th class="num">期末 MRR</th><th class="num">占比</th></tr>
+      </thead>
+      <tbody id="acctRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Visual Coding 题包 · 数据看板 · 销售分析 · 参考成品</span>
+  <span id="exportStatus"></span>
+  <span id="diagFlag"></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
