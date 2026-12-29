@@ -531,6 +531,22 @@ def main():
             b.shot(os.path.join(EVID, name))
         for name in ("shot_390.png", "shot_768.png", "shot_1440.png"):
             check("evidence exists: " + name, os.path.isfile(os.path.join(EVID, name)))
+
+        # ---- round-2 additions: accessibility, reduced motion, docs, edge ----
+        css_txt = open(os.path.join(ROOT, "solution", "styles.css"), encoding="utf-8").read()
+        rd_txt = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+        check("a11y: CSS defines :focus-visible styles", ":focus-visible" in css_txt)
+        check("a11y: CSS honours prefers-reduced-motion", "prefers-reduced-motion" in css_txt)
+        check("a11y: page exposes keyboard-focusable controls", b.ev("document.querySelectorAll('button, a[href], input, select, textarea, [tabindex]').length") > 0)
+        check("docs: README embeds a screenshot", "![" in rd_txt and "evidence/" in rd_txt)
+        check("docs: README has a known-limits section", "已知边界" in rd_txt)
+
+        b.go(base)
+        b.ev("window.__app.setState({quarter:'Q1',region:'西部',plan:'Scale'})")
+        time.sleep(0.1)
+        zt = b.ev("document.getElementById('kpi-ending').textContent + '|' + document.getElementById('kpi-nrr').textContent + '|' + document.getElementById('kpi-attain').textContent")
+        check("edge: extreme filter renders no NaN/undefined", ("NaN" not in zt) and ("undefined" not in zt) and ("null" not in zt), zt)
+
     finally:
         b.close()
         srv.shutdown()

@@ -1,7 +1,7 @@
 {
  "task": "saas-arr-dashboard",
- "checks_total": 80,
- "passed": 80,
+ "checks_total": 86,
+ "passed": 86,
  "all_passed": true,
  "checks": [
   {
@@ -403,6 +403,36 @@
    "name": "evidence exists: shot_1440.png",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "a11y: CSS defines :focus-visible styles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS honours prefers-reduced-motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: page exposes keyboard-focusable controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README embeds a screenshot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README has a known-limits section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: extreme filter renders no NaN/undefined",
+   "ok": true,
+   "detail": "$12,665|100.0%|12.2%"
   }
  ],
  "reference_similarity": 1.0,

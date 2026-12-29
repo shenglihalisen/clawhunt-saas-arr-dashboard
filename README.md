@@ -1,5 +1,8 @@
 # 云帆订阅 2025 收入驾驶舱
 
+![首屏截图](evidence/shot_1440.png)
+
+
 一个纯前端的 SaaS 收入看板：60 个账户、18 个月的 MRR 流水，按季度 / 区域 / 套餐随意切，看期末 MRR、期初、净新增、NRR、活跃账户和目标完成率，外加逐月趋势、瀑布、区域、套餐四张图。
 
 ## 怎么跑
@@ -28,7 +31,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 80/80 |
+| `python tools/verify.py` | 86/86 |
 | 6 个筛选状态 KPI 与 Python 独立复算 | 差 ≤ 1e-6 |
 | 趋势 / 区域 / 套餐 / Top 8 与复算 | 逐项一致 |
 | 默认状态（ALL） | 期初 $86,451 → 期末 $120,300；NRR 47.4%；活跃 45；完成率 92.5% |
@@ -40,10 +43,16 @@
 - 所有指标都从 CSV 算出来，没有硬编码；`solution/data.js` 由 `tools/build_data_js.py` 从 `inputs/data/` 生成，保证 `file://` 也能跑。
 - 数据是 `tools/gen_data.py` 用固定随机种子（20261229）合成的，公司名、账户名都是虚构。重跑会得到同一份数据。
 
+## 已知边界
+
+- 数据为固定种子合成的示例数据（seed 20261229），不代表真实业务。
+- 只验证了 Chromium 内核；未覆盖移动端触控手势。
+- CSV 导出走内存 Blob，未测试超大账户量（>1 万）性能。
+
 ## 授权
 
 MIT。合成数据，无真实企业数据。详见 `PROVENANCE.md`。
 
 ---
 
-**English.** A zero-dependency cockpit for a fictional SaaS subscription business: 60 accounts, 18 months of signed MRR movements, filters by quarter / region / plan, six KPI cards (ending MRR, beginning MRR, net new, NRR with gross churn, active accounts, target attainment), four hand-written inline SVG charts (monthly trend, MRR waterfall, region bars, plan bars), a Top-8 table and CSV export. `tools/verify.py` recomputes every number independently from the CSV files and checks the live page in headless Chromium (80/80). All data is synthetic (seed 20261229). MIT.
+**English.** A zero-dependency cockpit for a fictional SaaS subscription business: 60 accounts, 18 months of signed MRR movements, filters by quarter / region / plan, six KPI cards (ending MRR, beginning MRR, net new, NRR with gross churn, active accounts, target attainment), four hand-written inline SVG charts (monthly trend, MRR waterfall, region bars, plan bars), a Top-8 table and CSV export. `tools/verify.py` recomputes every number independently from the CSV files and checks the live page in headless Chromium (86/86). All data is synthetic (seed 20261229). MIT.
