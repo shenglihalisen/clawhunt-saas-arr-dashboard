@@ -2,6 +2,8 @@
 
 ![首屏截图](evidence/shot_1440.png)
 
+![768px](evidence/shot_768.png) · ![390px](evidence/shot_390.png)
+
 
 一个纯前端的 SaaS 收入看板：60 个账户、18 个月的 MRR 流水，按季度 / 区域 / 套餐随意切，看期末 MRR、期初、净新增、NRR、活跃账户和目标完成率，外加逐月趋势、瀑布、区域、套餐四张图。
 
@@ -42,6 +44,8 @@
 
 - 所有指标都从 CSV 算出来，没有硬编码；`solution/data.js` 由 `tools/build_data_js.py` 从 `inputs/data/` 生成，保证 `file://` 也能跑。
 - 数据是 `tools/gen_data.py` 用固定随机种子（20261229）合成的，公司名、账户名都是虚构。重跑会得到同一份数据。
+
+> 逐条验收自查：[ACCEPTANCE.md](ACCEPTANCE.md)
 
 ## 已知边界
 
