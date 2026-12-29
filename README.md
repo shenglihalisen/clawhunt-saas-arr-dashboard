@@ -1,97 +1,49 @@
-# 2025 云帆订阅收入驾驶舱 — Visual Coding 题包（数据看板 · 销售分析 · 中等）
+# 云帆订阅 2025 收入驾驶舱
 
-中文 | English below
+一个纯前端的 SaaS 收入看板：60 个账户、18 个月的 MRR 流水，按季度 / 区域 / 套餐随意切，看期末 MRR、期初、净新增、NRR、活跃账户和目标完成率，外加逐月趋势、瀑布、区域、套餐四张图。
 
-一道完整的 Visual Coding 创意编程评测题：给定合成 SaaS 订阅数据集（60 账户、120 条 MRR 变动流水、2025 季度目标）与字段口径（`inputs/data/data_dictionary.md`）、界面规格（`inputs/design/spec.md`）与参考图（`inputs/design/reference.png`），用原生 HTML/CSS/JS 交付离线可运行的「云帆订阅 2025 收入驾驶舱」。
+## 怎么跑
 
-四部分齐全：**原始需求**（`task/brief.md`）· **输入素材**（`inputs/`）· **参考成品**（`solution/`）· **验收 rubric**（`rubric.md`）。编号 #01824，场景「数据看板 · 销售分析 · 中等」。
+双击 `solution/index.html`，或者 `cd solution && python -m http.server 8000`。
 
-## 验收标准 → 文件映射
+- `?quarter=Q2&region=华东&plan=Pro`：设定初始筛选
+- `?diag=1`：页脚输出诊断 JSON
 
-| 验收标准 | 对应文件 | 说明 |
-|---|---|---|
-| 1. 四部分齐全，放一个仓库 | `task/brief.md` · `inputs/` · `solution/` · `rubric.md` | 本 README 顶部即入口 |
-| 2. 参考成品干净环境可启动运行、与需求逐条对应 | `solution/index.html` + `styles.css` + `data.js` + `app.js` + `solution/README.md` 的 R1–R10 对照表 | 零依赖静态页：`python -m http.server 8080 --directory solution` 或直接双击 `index.html` |
-| 3. rubric 对视觉 / 功能 / 定量各有可判定条件 | `rubric.md` | 视觉 V1–V5、功能 F1–F6、定量 Q1–Q6 + 反向检查 |
-| 4. 素材来源与授权（覆盖训练并允许改写） | `PROVENANCE.md` · `LICENSE` | 合成数据（seed 20261229）+ 自建代码；MIT |
-| 5. 属指定场景与题型、不与其他单重复 | `task/brief.md` 第 1 行 · 本 README | 「销售分析」SaaS MRR/NRR 驾驶舱，瀑布图 + NRR + Top 8；编号 #01824 |
+数据在 `inputs/data/`：`accounts.csv`（60 行）、`mrr_movements.csv`（120 行带符号流水）、`targets_2025.json`、`mrr_monthly.csv`（全量汇总，对账用）。口径写在 `data_dictionary.md`。
 
-## 目录结构
+## 里面有什么
 
-```
-saas-arr-dashboard/
-├─ README.md                    本文件（中英双语）
-├─ task/brief.md                原始需求 R1–R10，三轮演进（v1 指标与筛选 / v2 图表与榜单 / v3 交互与交付）
-├─ inputs/
-│  ├─ data/
-│  │  ├─ accounts.csv           60 个账户（套餐 / 区域 / 开户月 / 席位 / 单价 / 状态）
-│  │  ├─ mrr_movements.csv      120 条 MRR 变动流水（new / expansion / contraction / churn，带符号）
-│  │  ├─ mrr_monthly.csv        18 个月全量逐月汇总（对账参考）
-│  │  ├─ targets_2025.json      Q1–Q4 / ALL 季度末 MRR 目标
-│  │  └─ data_dictionary.md     字段、口径与恒等式
-│  └─ design/
-│     ├─ spec.md                指标定义、卡片/图表规格、颜色、交互与 API
-│     └─ reference.png          1440×900 参考成品截图
-├─ solution/                    零依赖参考成品
-│  ├─ index.html                筛选条 / 6 张 KPI 卡 / 4 张图 / Top 8 表 / 页脚
-│  ├─ styles.css                深蓝控制台主题、CSS Grid 响应式（1100 / 760 断点）
-│  ├─ data.js                   由 inputs/data/* 自动打包的 DASH_DATA
-│  ├─ app.js                    指标引擎、SVG 图表、筛选、CSV 导出、window.__app
-│  └─ README.md                 R1–R10 需求 → 实现对照
-├─ tools/
-│  ├─ gen_data.py               合成数据生成器（seed 20261229，标准库可复现）
-│  ├─ build_data_js.py          CSV/JSON → solution/data.js
-│  ├─ capture_reference.py      重拍参考图（CDP，1440×900）
-│  └─ verify.py                 验收脚本（Python 独立复算 + CDP 交互 / 截图）
-├─ evidence/                    截图 shot_390 / 768 / 1440
-├─ rubric.md                    评分器（V / F / Q 三表 + 反向检查）
-├─ PROVENANCE.md · LICENSE      来源、授权、MIT
-└─ verification-evidence.json   自动验收实测输出
-```
+- `task/brief.md` —— 需求书（三轮：指标与筛选 → 图表与榜单 → 交互与交付）
+- `inputs/data/` —— 合成数据与口径；`inputs/design/spec.md` 界面规格；`reference.png` 参考截图
+- `solution/` —— `index.html` / `styles.css` / `data.js`（由 CSV 打包）/ `app.js`
+- `rubric.md`、`tools/verify.py`（独立复算 + 无头浏览器）
 
-## 关键指标
+## 指标口径（一句话版）
 
-- 60 个账户 × 18 个月流水；筛选维度：季度 × 区域 × 套餐（5 × 5 × 4 组合）
-- 6 张 KPI 卡：期末 MRR / 期初 MRR / 净新增 MRR（新客·扩张·收缩·流失）/ NRR（+ 毛流失率）/ 活跃账户 / 目标完成率
-- 4 张手写内联 SVG 图：逐月 MRR 折线（12 点）、MRR 瀑布（6 柱）、区域横条（4）、套餐竖柱（3）
-- Top 8 账户表 + 当前视图 CSV 导出（11 行指标 + 全量活跃账户明细）
-- 定位：`?quarter=` `?region=` `?plan=` `?diag=1`；`window.__app` 自检接口
-- 一键复验：`python tools/verify.py`（末行 `ALL CHECKS PASSED (n/n)`）
+- 期初 MRR = 作用域内账户在区间首月之前的流水累计；期末 = 期初 + 新客 + 扩张 + 收缩 + 流失（后两项为负）。
+- NRR = (期初 + 扩张 + 收缩 + 流失) / 期初 × 100%。
+- 目标完成率 = 期末 MRR / `targets[quarter]`（ALL 用年末目标）。
 
-## 关键实测数字 / Key Measured Results
+## 实测
 
-| 项 / Metric | 实测 / Measured |
+| 项 | 结果 |
 |---|---|
-| 一键复验 / Verification | `ALL CHECKS PASSED (80/80)` |
-| 参考图相似度 / Reference similarity | `1.0000`（阈值 ≥ 0.99） |
-| 确定性截图 / Deterministic SHA-256 | `2e43d606474c6c2d…`（两次加载完全一致） |
-| 独立复算一致 / Parity | 6 个筛选状态的 KPI、趋势、区域/套餐、Top 8 与 Python 复算差 ≤ 1e-6 |
-| 三档视口 / Viewports | 390 / 768 / 1440 px 均无横向溢出 |
+| `python tools/verify.py` | 80/80 |
+| 6 个筛选状态 KPI 与 Python 独立复算 | 差 ≤ 1e-6 |
+| 趋势 / 区域 / 套餐 / Top 8 与复算 | 逐项一致 |
+| 默认状态（ALL） | 期初 $86,451 → 期末 $120,300；NRR 47.4%；活跃 45；完成率 92.5% |
+| 参考截图相似度 | 1.0000（两次加载 SHA 一致 `2e43d606…`） |
+| 视口 | 390 / 768 / 1440 无横向滚动 |
 
-## 复现
+## 说明
 
-```bash
-python tools/gen_data.py          # 重新生成合成数据（seed 20261229）
-python tools/build_data_js.py     # 打包 solution/data.js
-python tools/capture_reference.py # 重拍参考图
-python tools/verify.py            # 完整验收（需 Python 3 + Pillow + websocket-client + Chromium）
-```
+- 所有指标都从 CSV 算出来，没有硬编码；`solution/data.js` 由 `tools/build_data_js.py` 从 `inputs/data/` 生成，保证 `file://` 也能跑。
+- 数据是 `tools/gen_data.py` 用固定随机种子（20261229）合成的，公司名、账户名都是虚构。重跑会得到同一份数据。
 
-## 来源与授权
+## 授权
 
-全部账户、流水与目标数据由 `tools/gen_data.py`（seed 20261229）合成，无真实企业数据、无个人隐私；代码、页面与参考图均为原创，无第三方库。MIT 许可，授权覆盖 AI 模型训练与评测并允许改写加工；详见 `PROVENANCE.md` 与 `LICENSE`。
+MIT。合成数据，无真实企业数据。详见 `PROVENANCE.md`。
 
 ---
 
-## English
-
-A complete Visual Coding "Data Dashboard · Sales Analytics" task package:
-
-1. **Original brief**: `task/brief.md` (R1–R10, three rounds of evolution)
-2. **Inputs**: `inputs/data/` (60 accounts, 120 signed MRR movements, monthly roll-up, quarterly targets, data dictionary) and `inputs/design/spec.md` + `reference.png` (1440×900)
-3. **Reference implementation**: `solution/` (zero-dependency vanilla HTML/CSS/JS; open `index.html` directly) with `solution/README.md` mapping requirements to code
-4. **Rubric**: `rubric.md` (V1–V5 / F1–F6 / Q1–Q6 + negative checks)
-
-Highlights: a SaaS revenue cockpit with quarter × region × plan filters; six KPI cards (ending MRR, beginning MRR, net new MRR, NRR + gross churn, active accounts, target attainment); four hand-written inline SVG charts (12-point MRR trend, six-bar waterfall, region bars, plan bars); Top-8 account table and current-view CSV export; reproducible URLs (`?quarter=`, `?region=`, `?plan=`, `?diag=1`) and a `window.__app` self-check API. `python tools/verify.py` recomputes every KPI, trend point, bar and ranking independently from the CSV inputs and compares them with the running page.
-
-All accounts, movements and targets are synthetic (seed 20261229); code and imagery are original. MIT licence covering AI training and evaluation with permission to modify; see `PROVENANCE.md` and `LICENSE`.
+**English.** A zero-dependency cockpit for a fictional SaaS subscription business: 60 accounts, 18 months of signed MRR movements, filters by quarter / region / plan, six KPI cards (ending MRR, beginning MRR, net new, NRR with gross churn, active accounts, target attainment), four hand-written inline SVG charts (monthly trend, MRR waterfall, region bars, plan bars), a Top-8 table and CSV export. `tools/verify.py` recomputes every number independently from the CSV files and checks the live page in headless Chromium (80/80). All data is synthetic (seed 20261229). MIT.
